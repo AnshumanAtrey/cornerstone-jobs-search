@@ -1,6 +1,6 @@
 ---
 name: cornerstone-jobs-search
-description: Use when the user wants to find jobs on Cornerstone. Runs the Cornerstone Jobs Scraper & API - CSOD ATS Career Sites, Remote Apify actor through its MCP server: confirm the inputs, make one run, then fetch and show every row.
+description: "Use when the user wants to find jobs on Cornerstone. Runs the Cornerstone Jobs Scraper & API - CSOD ATS Career Sites, Remote Apify actor through its MCP server: confirm the inputs, make one run, then fetch and show every row."
 ---
 
 # Cornerstone Jobs Scraper & API - CSOD ATS Career Sites, Remote
