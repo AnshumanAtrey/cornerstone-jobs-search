@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cornerstone-jobs-search": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=anshumanatrey/cornerstone-jobs-search"
+    }
+  }
+}

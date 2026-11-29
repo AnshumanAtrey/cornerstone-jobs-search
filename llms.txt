@@ -6,16 +6,32 @@
 
 Cornerstone Jobs Scraper is an Apify actor that searches every company's career site on Cornerstone OnDemand (csod.com) at once and returns one row per job, newest first: title, company, location, remote flag, posting date, closing date and link. It covers 1,110 career sites of 605 employers and 61,000+ open jobs (2026-10-30), including McDonald's, Henkel, Turner Construction, STRABAG, Linde and Kohler. It reads Cornerstone live at run time with no login and no API key, and 47% of these jobs sit on career sites closed to search engines, so a site:csod.com Google search does not find them. It is built for job seekers and job boards, recruiters, sales and market research teams, and AI agents that need a live feed of Cornerstone jobs. It costs $2.00 per 1,000 jobs, or $3.00 per 1,000 with full details, with no start fee.
 
-Store: https://apify.com/anshumanatrey/cornerstone-jobs-search
+Store: https://apify.com/anshumanatrey/cornerstone-jobs-search?fpr=free-access
 Source: https://github.com/AnshumanAtrey/cornerstone-jobs-search
 
 ## Use it from an AI assistant
 
-- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Cornerstone%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fcornerstone-jobs-search (click Continue, sign in to Apify, Allow).
-- All 18 job boards at once, one Claude connector to Global Job Search API (https://apify.com/anshumanatrey/global-job-search-api), which searches this board and 17 more in one run: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Global%20Job%20Search&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fglobal-job-search-api
-- Claude Code: claude mcp add --transport http cornerstone-jobs-search "https://mcp.apify.com?tools=anshumanatrey/cornerstone-jobs-search", then /mcp to sign in to Apify.
+1. A free Apify account ($5 of free usage every month, no card): https://apify.com/anshumanatrey/cornerstone-jobs-search?fpr=free-access (referral link)
+2. Connect it, signed in with that same account:
+- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Cornerstone%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fcornerstone-jobs-search (or Customize > Connectors > Add > Add custom connector > paste the MCP URL).
+- All 18 job boards at once, one Claude connector to Global Job Search API (https://apify.com/anshumanatrey/global-job-search-api?fpr=free-access), which searches this board and 17 more in one run: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Global%20Job%20Search&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fglobal-job-search-api
+- Cursor: https://cursor.com/en/install-mcp?name=cornerstone-jobs-search&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9jb3JuZXJzdG9uZS1qb2JzLXNlYXJjaCJ9
+- LM Studio: https://lmstudio.ai/install-mcp?name=cornerstone-jobs-search&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9jb3JuZXJzdG9uZS1qb2JzLXNlYXJjaCJ9
+- Kiro: https://kiro.dev/launch/mcp/add?name=cornerstone-jobs-search&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fcornerstone-jobs-search%22%7D
+- Claude Code: /plugin install cornerstone-jobs-search --marketplace AnshumanAtrey/cornerstone-jobs-search (the tool plus a skill with the plan), or claude mcp add --transport http cornerstone-jobs-search "https://mcp.apify.com?tools=anshumanatrey/cornerstone-jobs-search"; then /mcp to sign in.
 - Codex: codex mcp add cornerstone-jobs-search --url "https://mcp.apify.com?tools=anshumanatrey/cornerstone-jobs-search", then codex mcp login cornerstone-jobs-search.
+- VS Code: code --add-mcp '{"name":"cornerstone-jobs-search","type":"http","url":"https://mcp.apify.com?tools=anshumanatrey/cornerstone-jobs-search"}'
+- Gemini CLI: gemini extensions install https://github.com/AnshumanAtrey/cornerstone-jobs-search
+- ChatGPT: Plugins > Add > Add custom MCP server > paste the MCP URL, OAuth > tick "I understand" > Create as a plugin > sign in to Apify (a work account may need its admin to allow custom servers).
+- Perplexity: Computer > Plugins > Add custom > Import plugin from GitHub > paste https://github.com/AnshumanAtrey/cornerstone-jobs-search > sign in to Apify.
 - Any other MCP client: https://mcp.apify.com?tools=anshumanatrey/cornerstone-jobs-search, signed in with Apify or Authorization: Bearer <APIFY_TOKEN>.
+- Apify AI or Apify's MCP server: ask for anshumanatrey/cornerstone-jobs-search by its ID.
+3. A prompt that works (attach your resume):
+
+   Find me jobs on Cornerstone with Cornerstone Jobs (anshumanatrey/cornerstone-jobs-search).
+   1. Read my resume closely. Write out the job titles I fit, 5 to 10 search terms (titles and their synonyms), the cities or countries I want, remote or onsite, and full-time, part-time or contract. Ask about anything unclear, then wait for my OK.
+   2. After my OK, run ONE search with all the terms together, posted in the last 30 days, up to 100 jobs. No test runs, no repeats.
+   3. Fetch every job the run returns, not just the first page, and show them all: I pay for each one. Rank them by fit with my resume, best first: title, company, location, remote or onsite, salary if listed, date posted, apply link, and one line on why it fits.
 
 ## Key features
 
@@ -147,17 +163,17 @@ Every way takes the same JSON input as the form and an Apify token.
 
 ## Sibling actors
 
-- Ashby Jobs Scraper (https://apify.com/anshumanatrey/ashby-jobs-search): Jobs from every company on Ashby (jobs.ashbyhq.com), searched live
-- Workday Jobs Scraper (https://apify.com/anshumanatrey/workday-job-search): Jobs from every company on Workday (myworkdayjobs.com), searched live
-- Deel Jobs Scraper (https://apify.com/anshumanatrey/deel-jobs-search): Jobs from every company on Deel ATS (jobs.deel.com), with pay
-- Greenhouse Jobs Scraper (https://apify.com/anshumanatrey/greenhouse-jobs-search): Jobs from every company on Greenhouse (boards.greenhouse.io), searched live
-- SmartRecruiters Jobs Scraper (https://apify.com/anshumanatrey/smartrecruiters-jobs-search): Jobs from 2,900+ companies on SmartRecruiters, searched live
-- Workable Jobs Scraper (https://apify.com/anshumanatrey/workable-job-search): Jobs from every company on Workable, in one search
-- Lever Jobs Scraper (https://apify.com/anshumanatrey/lever-jobs-search): Jobs from 2,300+ companies on Lever (jobs.lever.co), searched live
+- Ashby Jobs Scraper (https://apify.com/anshumanatrey/ashby-jobs-search?fpr=free-access): Jobs from every company on Ashby (jobs.ashbyhq.com), searched live
+- Workday Jobs Scraper (https://apify.com/anshumanatrey/workday-job-search?fpr=free-access): Jobs from every company on Workday (myworkdayjobs.com), searched live
+- Deel Jobs Scraper (https://apify.com/anshumanatrey/deel-jobs-search?fpr=free-access): Jobs from every company on Deel ATS (jobs.deel.com), with pay
+- Greenhouse Jobs Scraper (https://apify.com/anshumanatrey/greenhouse-jobs-search?fpr=free-access): Jobs from every company on Greenhouse (boards.greenhouse.io), searched live
+- SmartRecruiters Jobs Scraper (https://apify.com/anshumanatrey/smartrecruiters-jobs-search?fpr=free-access): Jobs from 2,900+ companies on SmartRecruiters, searched live
+- Workable Jobs Scraper (https://apify.com/anshumanatrey/workable-job-search?fpr=free-access): Jobs from every company on Workable, in one search
+- Lever Jobs Scraper (https://apify.com/anshumanatrey/lever-jobs-search?fpr=free-access): Jobs from 2,300+ companies on Lever (jobs.lever.co), searched live
 
 ## Documentation
 
-- Apify Store: https://apify.com/anshumanatrey/cornerstone-jobs-search
+- Apify Store: https://apify.com/anshumanatrey/cornerstone-jobs-search?fpr=free-access
 - GitHub repo: https://github.com/AnshumanAtrey/cornerstone-jobs-search
 - Issues / feedback: GitHub Issues on the above repo
 

@@ -1,0 +1,13 @@
+{
+  "name": "cornerstone-jobs-search",
+  "displayName": "Cornerstone Jobs Scraper & API - CSOD ATS Career Sites, Remote",
+  "description": "Search every Cornerstone OnDemand career site at once: job titles, locations, remote work and posting dates. Newest first, read live, no login.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "homepage": "https://apify.com/anshumanatrey/cornerstone-jobs-search",
+  "repository": "https://github.com/AnshumanAtrey/cornerstone-jobs-search",
+  "license": "MIT"
+}
